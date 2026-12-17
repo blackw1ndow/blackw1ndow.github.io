@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Статистика до 16 грудня</title>
+<meta name="claude:search" content="Інтерактивний посібник для підготовки до контрольної та колоквіуму з теорії ймовірностей і математичної статистики. Тренажер генерує нові варіанти з п'яти задач і веде розв'язання покроково: на кожному етапі питання до себе, проміжне число і запис для аркуша. Є метод розв'язування, вправа на розпізнавання типу задачі, відповіді на колоквіум у режимі карток, план на шість днів і калькулятор квантилів. Виглядає як зошит у клітинку з червоними полями.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Rubik:wght@600;700&family=Caveat:wght@600&display=swap">
+<style>
+/* VOICE everyday study: calm, dense, practical
+   IDEA the lecturer's ruled exercise book: grid paper, blue pen, red margin line
+   PICTURE the live exam trainer that walks a fresh 5-task variant stage by stage
+   COLOUR white grid paper, ink #15192b, pen blue #2747c9, margin red #d93a45
+   TYPE Rubik 700 titles + Golos Text body, Caveat for margin thoughts
+   LAYOUT title + nav, trainer full width, then method, drill, plan, colloquium, variants */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11141c);--ink:light-dark(#15192b,#e6e9f2);--mute:light-dark(#555b70,#a3a9bb);--pen:light-dark(#2747c9,#93a8ff);--red:light-dark(#d93a45,#ff6f78);--grid:light-dark(rgba(39,71,201,.085),rgba(147,168,255,.07));--panel:light-dark(#f4f6fd,#181d29);--line:light-dark(#d6dcef,#2b3245);--okbg:light-dark(#e6ecff,#1d2747);--badbg:light-dark(#fde8ea,#3a1d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.paper{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Rubik,"Golos Text",sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+h3{font-size:20px;margin:0 0 8px}
+p{margin:0 0 10px}
+a{color:var(--pen)}
+.note{font-family:Caveat,cursive;color:var(--red);font-size:22px;line-height:1.1}
+.mute{color:var(--mute)}
+button,select,input{font:inherit;color:inherit}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--pen);background:var(--bg);color:var(--pen);font-weight:600;cursor:pointer}
+.btn.solid,.btn[aria-pressed=true],.btn[aria-selected=true]{background:var(--pen);color:var(--bg)}
+.btn.ghost{border-color:var(--line);color:var(--mute)}
+.btn:hover{background:var(--okbg)}.btn.solid:hover,.btn[aria-pressed=true]:hover,.btn[aria-selected=true]:hover{filter:brightness(1.1);background:var(--pen)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--pen) 45%,transparent);outline-offset:2px}
+input[type=text],select{min-height:44px;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);width:9.5em}
+input.ok,select.ok{border-color:var(--pen);background:var(--okbg)}
+input.bad,select.bad{border-color:var(--red);background:var(--badbg)}
+.scroll{overflow-x:auto}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:8px 0}
+.pick{width:100%;border-collapse:collapse;font-size:15px}
+.pick th,.pick td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* stage write-up and step mode, shared */
+.given{background:var(--panel);border-left:3px solid var(--pen);border-radius:8px;padding:10px 12px;margin:10px 0}
+.think{font-family:Caveat,cursive;color:var(--red);font-size:21px;line-height:1.15}
+.think::before{content:"думка: ";font-size:17px;opacity:.8}
+.wl{padding-left:1.4em;margin:8px 0}.wl li{margin:10px 0}.wl li::marker{font-weight:700;color:var(--red)}
+.wl .w{margin-top:3px}
+.steps{list-style:none;padding:0;margin:8px 0;counter-reset:st}
+.st{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;counter-increment:st;background:var(--bg)}
+.st .sh{font-weight:700}.st .sh::before{content:"Етап " counter(st) ". ";color:var(--red)}
+.st.lock{background:transparent;border-style:dashed}.st.lock .sh{opacity:.45}.st.lock .sb{display:none}
+.st.cur{border-color:var(--pen);box-shadow:0 0 0 2px color-mix(in srgb,var(--pen) 20%,transparent)}
+.st .w{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.fields{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:10px 0 4px}
+.fields label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.sbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sv{font-weight:600;min-height:1.4em;margin-top:4px}.sv.ok{color:var(--pen)}.sv.bad{color:var(--red)}
+.ans{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:8px;background:var(--okbg);font-weight:600}
+details.sol{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+details.sol summary{cursor:pointer;color:var(--pen);font-weight:600;min-height:32px}
+.w,.given,.qa,.box,.sheet p,.tg li,.tg p,.exi>div,.task>div,.vtask>div>div,.think,.dcard,.trap{overflow-x:auto;overflow-y:hidden;overflow-wrap:anywhere;padding-bottom:2px}
+.ans{max-width:100%;overflow-x:auto;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:2px solid var(--red)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.top h1{font-size:clamp(34px,5vw,52px)}
+.top .sub{margin-top:10px;max-width:66ch}
+.count{text-align:right;font-family:Rubik,sans-serif}
+.count b{display:block;font-size:clamp(44px,7vw,72px);line-height:1;color:var(--red)}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
+.nav a{flex:none;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}
+.nav a:hover{background:var(--panel);color:var(--pen)}
+.nav a.out{color:var(--red)}
+@media(max-width:600px){.top .wrap{grid-template-columns:1fr}.count{text-align:left}}
+</style>
+<header class="top band paper">
+ <div class="wrap">
+  <div>
+   <h1>Контрольна і колоквіум: готуємось до 16 грудня</h1>
+   <p class="sub">Ця сторінка — тільки те, що буде на контрольній і колоквіумі. Кожну задачу тут розкладено на етапи: що я зараз роблю і чому, яке число має вийти і що записати на аркуш. Весь курс за конспектом, з прикладами з вправ, винесено на <a href="https://claude.ai/artifact/U4T1tcCnWdBdxmbLz4CAkV">окрему сторінку</a>.</p>
+  </div>
+  <div class="count"><b id="days">6</b><span id="daysLbl">днів до іспиту</span></div>
+ </div>
+</header>
+<nav class="nav"><div class="wrap">
+ <a href="#trainer">Тренажер</a><a href="#method">Як думати і записувати</a><a href="#drill">Розпізнай тип</a><a href="#plan">План</a><a href="#kolok">Колоквіум</a><a href="#variants">Мої варіанти</a><a href="#ideas">Розуміння</a><a href="#tables">Квантилі</a><a class="out" href="https://claude.ai/artifact/U4T1tcCnWdBdxmbLz4CAkV">Весь курс →</a>
+</div></nav>
+
+<style>
+#trainer{background:var(--panel)}
+.trhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.score{font-family:Rubik,sans-serif;font-size:20px}
+.tasks{display:grid;gap:14px}
+.task{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:16px 18px}
+.task .n{font-family:Rubik,sans-serif;font-weight:700;color:var(--red);margin-bottom:6px}
+.seg{display:inline-flex;border:1.5px solid var(--pen);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:42px}
+</style>
+<section id="trainer" class="band">
+ <div class="wrap">
+  <div class="trhead">
+   <div><h2 style="margin:0">Контрольна-тренажер</h2><p class="mute" style="margin:4px 0 0">Новий варіант на кожен клік. У покроковому режимі задача йде етапами: прочитай думку, порахуй проміжне число, перевір, і відкриється запис для аркуша. Кома чи крапка — неважливо.</p></div>
+   <div class="ctl"><div class="seg" role="group" aria-label="Режим"><button class="btn" id="mStep" aria-pressed="true">Покроково</button><button class="btn" id="mQuick" aria-pressed="false">Одразу відповідь</button></div><button class="btn solid" id="newVar">Новий варіант</button></div>
+  </div>
+  <p class="score" id="score"></p>
+  <div class="tasks" id="trTasks"></div>
+ </div>
+</section>
+
+<style>
+.steps6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:m;list-style:none;padding:0;margin:0 0 22px}
+.steps6 li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;counter-increment:m}
+.steps6 li::before{content:counter(m);display:block;font-family:Rubik,sans-serif;font-size:34px;line-height:1;color:var(--red);margin-bottom:6px}
+.sheetrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-bottom:24px}
+.sheet{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:18px 18px 18px 44px;position:relative;box-shadow:0 2px 0 var(--line)}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:30px;width:2px;background:var(--red)}
+.sheet .lbl{font-weight:700}
+.types{display:grid;gap:14px}
+.tt{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:20px}
+.tt h3{grid-column:1/-1;margin:0}.tt h3 span{color:var(--red)}
+.tt h4{margin:0 0 6px;font-size:15px;color:var(--mute);font-weight:600}
+.tt ol,.tt ul{margin:0;padding-left:1.2em}.tt li{margin:4px 0}
+.trap{background:var(--badbg);border-radius:8px;padding:10px 12px}
+.trap b{color:var(--red)}
+@media(max-width:900px){.steps6{grid-template-columns:repeat(2,minmax(0,1fr))}.tt{grid-template-columns:1fr}.sheetrow{grid-template-columns:1fr}}
+@media(max-width:560px){.steps6{grid-template-columns:1fr}}
+</style>
+<section id="method" class="band paper">
+ <div class="wrap">
+  <h2>Як думати при розв'язуванні</h2>
+  <p>Будь-яку задачу з ймовірностей і статистики проходиш тими самими шістьма кроками. Більшість помилок трапляється на кроках 1 і 3, а не в арифметиці: людина бере не ту формулу.</p>
+  <ol class="steps6">
+   <li><b>Класифікуй.</b> Модель відома і треба порахувати ймовірність або характеристику? Це теорія ймовірностей (задачі 1–3). Є вибірка і треба оцінити параметр чи перевірити припущення? Це статистика (задачі 4–5). Далі за ключовими словами визнач тип.</li>
+   <li><b>Запиши «Дано» і «Знайти».</b> Кожне число з умови отримує позначення: $p$, $n$, $\bar x$, $s^2$, $\gamma$, $\alpha$. «Знайти» пиши формулою: $P(H_3/A)$, $\sigma(\xi)$, інтервал для $\sigma^2$. Вже тут видно, яке число зайве.</li>
+   <li><b>Побудуй модель.</b> Які гіпотези чи події? Яка випадкова величина, який розподіл? Для статистики: що оцінюємо, що відомо, $H_0$, $H_1$, $\alpha$.</li>
+   <li><b>Формула буквами.</b> Спершу запиши загальний вигляд, а потім підставляй. Так викладач бачить, що ти розумієш, і поставить частину балів навіть за арифметичну помилку.</li>
+   <li><b>Рахуй з проміжними числами.</b> 4 значущі знаки, кожен проміжний результат окремим рядком. Для квантиля пиши порядок і ступені свободи: $t_{0.975}(29)$, а не просто «2.05».</li>
+   <li><b>Перевір і дай відповідь словами.</b> Ймовірність лежить у $[0;1]$? Дисперсія $\ge0$? $\bar x$ всередині інтервалу? Для гіпотези відповідай на питання задачі («так, прилад якісний»), а не лише «$H_0$ приймається».</li>
+  </ol>
+
+  <div class="sheetrow">
+   <div>
+    <h3>Як оформити на аркуші</h3>
+    <p>Праворуч зразок запису задачі 3 з твого варіанту 12. Кожна розв'язана задача на цій сторінці (в тренажері й у «Моїх варіантах») записана в такому ж вигляді: Дано → Знайти → етапи з формулою і числами → Відповідь.</p>
+    <p>Рукописні червоні «думки» поруч з етапами пишуться для тебе, на аркуш їх не переносиш. Це питання, які варто ставити собі в голові на кожному кроці.</p>
+    <p class="note">формула буквами → числа → результат, кожне в окремому рядку</p>
+   </div>
+   <div class="sheet">
+    <p><span class="lbl">Задача 3.</span></p>
+    <p><span class="lbl">Дано:</span> $x_k$: −4, −2, −1, 3; $p_k$: 0.2, 0.4, 0.2, 0.2.<br><span class="lbl">Знайти:</span> $\sigma(\xi)$.</p>
+    <p><span class="lbl">Розв'язання.</span> $\sum p_k=1$ ✓.</p>
+    <p>1) $M\xi=\sum x_kp_k=(-4)\cdot0.2+(-2)\cdot0.4+(-1)\cdot0.2+3\cdot0.2=-1.2$.</p>
+    <p>2) $M\xi^2=\sum x_k^2p_k=16\cdot0.2+4\cdot0.4+1\cdot0.2+9\cdot0.2=6.8$.</p>
+    <p>3) $D\xi=M\xi^2-(M\xi)^2=6.8-1.44=5.36$.</p>
+    <p>4) $\sigma(\xi)=\sqrt{D\xi}=\sqrt{5.36}\approx2.3152$.</p>
+    <p><span class="lbl">Відповідь:</span> $\sigma(\xi)\approx2.3152$.</p>
+   </div>
+  </div>
+
+  <h2 style="font-size:clamp(24px,3vw,32px)">П'ять типів: як впізнати, як думати, де пастки</h2>
+  <div class="types">
+   <div class="tt"><h3><span>1.</span> Формула Байєса</h3>
+    <div><h4>Як впізнати</h4><ul><li>Двоє працюють незалежно (станції, труби, сестри).</li><li>«Було виявлено / наповнено / назбирано» — результат уже стався.</li><li>Питають: «тільки другою?», «сама старша?» — тобто про причину.</li></ul></div>
+    <div><h4>Етапи</h4><ol><li>Гіпотези $H_1$–$H_4$: обидві, лише перша, лише друга, жодна.</li><li>$P(H_i)$ множенням: $p^2$, $p(1-p)$, $p(1-p)$, $(1-p)^2$.</li><li>$P(A/H_i)$: 1, $p_1$, $p_2$, 0.</li><li>$P(A)=\sum P(H_i)P(A/H_i)$.</li><li>$P(H_k/A)=\frac{P(H_k)P(A/H_k)}{P(A)}$.</li></ol></div>
+    <div class="trap"><b>Пастки.</b> У сестер 0.18 — ймовірність залишитися вдома, тобто йти з $p=0.82$. «Тільки друга» ≠ «друга теж». Сума $P(H_i)$ має бути 1.</div></div>
+   <div class="tt"><h3><span>2.</span> Ймовірність за щільністю</h3>
+    <div><h4>Як впізнати</h4><ul><li>Дано $f(x)$, питають $P(c\le\xi<d)$.</li><li>Парабола на $(0;a)$ або $e^{-\lambda|x|}$.</li></ul></div>
+    <div><h4>Етапи</h4><ol><li>Обріж межі до області, де $f\ne0$.</li><li>Первісна: для параболи $\frac{3ax^2-2x^3}{a^3}$.</li><li>Підстав межі.</li><li>Для $|x|$ розбий у нулі: $\frac12(1-e^{\lambda c})+\frac12(1-e^{-\lambda d})$.</li></ol></div>
+    <div class="trap"><b>Пастки.</b> Не інтегруй параболу від −1: поза $(0;a)$ щільність нуль. Перевірка: на всьому $(0;a)$ інтеграл = 1.</div></div>
+   <div class="tt"><h3><span>3.</span> Дискретна величина</h3>
+    <div><h4>Як впізнати</h4><ul><li>Таблиця $x_k$, $p_k$.</li><li>Питають $M\xi$, $M\xi^2$, $D\xi$ або $\sigma(\xi)$.</li></ul></div>
+    <div><h4>Етапи</h4><ol><li>$\sum p_k=1$.</li><li>$M\xi=\sum x_kp_k$.</li><li>$M\xi^2=\sum x_k^2p_k$.</li><li>$D\xi=M\xi^2-(M\xi)^2$.</li><li>$\sigma=\sqrt{D\xi}$.</li></ol></div>
+    <div class="trap"><b>Пастки.</b> $(-4)^2=16$, а не −16. $(M\xi)^2$ — квадрат вже порахованого середнього. Від'ємна дисперсія = помилка.</div></div>
+   <div class="tt"><h3><span>4.</span> Надійний інтервал</h3>
+    <div><h4>Як впізнати підтип</h4><ul><li>«для математичного сподівання… <b>дисперсія розподілу дорівнює</b>» → $u$.</li><li>«для математичного сподівання… <b>незміщеною оцінкою дисперсії</b>» → $t(n-1)$.</li><li>«для <b>дисперсії</b>» → два квантилі $\chi^2(n-1)$.</li></ul></div>
+    <div><h4>Етапи</h4><ol><li>Обрати формулу (що оцінюємо і що відомо).</li><li>Порядок $\frac{1+\gamma}2$ (і $\frac{1-\gamma}2$ для $\chi^2$).</li><li>Квантиль з таблиці або наближення.</li><li>$\delta=\frac{\sigma}{\sqrt n}\cdot$квантиль або $(n-1)s^2$.</li><li>Межі й перевірка.</li></ol></div>
+    <div class="trap"><b>Пастки.</b> Для дисперсії $\bar x$ дано лише для відводу очей. Великий квантиль $\chi^2$ іде під ліву межу. Для $k>30$: $\chi^2_p(k)\approx k\left(1-\frac{2}{9k}+u_p\sqrt{\frac{2}{9k}}\right)^3$, $t_p(k)\approx u_p$.</div></div>
+   <div class="tt"><h3><span>5.</span> Перевірка гіпотези</h3>
+    <div><h4>Як впізнати підтип</h4><ul><li>Таблиця по кварталах, «однаково часто» → $\chi^2$ Пірсона, $k-l-1=3$.</li><li>Еталон «рівної $a_0$», «рівність нулю сподівання похибок» → $t$-критерій.</li><li>«Дисперсія похибок менша від $\sigma_0^2$» → $\chi^2=\frac{(n-1)s^2}{\sigma_0^2}$.</li></ul></div>
+    <div><h4>Етапи</h4><ol><li>$H_0$, $H_1$; $\alpha$ = поріг «практично неможливих» подій.</li><li>Числа з даних ($np_i$ або $\bar x$, $s^2$).</li><li>Статистика критерію.</li><li>Критична область $D$ (квантилі).</li><li>Порівняння → висновок словами.</li></ol></div>
+    <div class="trap"><b>Пастки.</b> $s^2=\frac{\sum x_i^2-n\bar x^2}{n-1}$, ділимо на $n-1$. Для $t$ порядок $1-\frac\alpha2$, для Пірсона — $1-\alpha$. «Не відхилили $H_0$» ≠ «довели»: прилад з дисперсією якісний, лише якщо $\chi^2$ потрапив у ліву частину.</div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#drill{background:var(--panel)}
+.drill{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.dcard{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px}
+.dopts{display:grid;gap:8px}
+.dopts button{text-align:left}
+.dopts button.right{background:var(--okbg);border-color:var(--pen)}
+.dopts button.wrong{background:var(--badbg);border-color:var(--red);color:var(--red)}
+.dscore{font-family:Rubik,sans-serif;font-size:clamp(36px,5vw,52px);color:var(--pen);line-height:1}
+@media(max-width:800px){.drill{grid-template-columns:1fr}}
+</style>
+<section id="drill" class="band">
+ <div class="wrap">
+  <h2>Розпізнай тип за 10 секунд</h2>
+  <p>Задачі 4 і 5 мають по три підтипи, і саме тут найчастіше беруть не ту формулу. Прочитай умову і обери формулу ще до того, як щось рахувати.</p>
+  <div class="drill">
+   <div class="dcard"><div id="dCond"></div></div>
+   <div><div class="dopts" id="dOpts"></div><p class="sv" id="dWhy" style="margin-top:12px"></p><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px"><button class="btn solid" id="dNext">Наступна умова</button><span><span class="dscore" id="dScore">0/0</span> <span class="mute">влучань</span></span></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.plan{list-style:none;padding:0;margin:0}
+.plan li{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.plan .d{font-family:Rubik,sans-serif;font-weight:700;font-size:20px;white-space:nowrap}
+.plan .d small{display:block;font-family:"Golos Text";font-weight:500;font-size:14px;color:var(--mute)}
+.plan li.today .d{color:var(--red)}
+.plan li.done .what{opacity:.55;text-decoration:line-through}
+.plan input{width:24px;height:24px;accent-color:var(--pen)}
+@media(max-width:600px){.plan li{grid-template-columns:5.6em minmax(0,1fr) auto}}
+</style>
+<section id="plan" class="band">
+ <div class="wrap">
+  <h2>План на шість днів</h2>
+  <p class="mute">Кожну нову задачу розв'язуй спершу покроково, а наступну таку саму — «одразу відповідь» на чистому аркуші, оформлену за зразком. Галочки зберігаються в цьому браузері.</p>
+  <ul class="plan" id="planList"></ul>
+ </div>
+</section>
+<style>
+#kolok{border-top:2px solid var(--red)}
+.ktools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 16px}
+.kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.q .qq{margin:0}
+.q .qq b{color:var(--red);font-family:Rubik,sans-serif;margin-right:4px}
+.qa{background:var(--panel);border-radius:8px;padding:10px 12px;border-left:3px solid var(--pen)}
+.qa p:last-child{margin:0}
+.q .kn{font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:center;cursor:pointer;width:max-content}
+.q .kn input{width:20px;height:20px;accent-color:var(--pen)}
+.cards .qa{filter:blur(7px);cursor:pointer;user-select:none}
+.cards .q.show .qa{filter:none}
+.cards .qa::before{content:"натисни, щоб побачити";display:none}
+.ksub{grid-column:1/-1;margin:14px 0 2px;font-family:Rubik,sans-serif;font-size:20px}
+@media(max-width:760px){.kgrid{grid-template-columns:1fr}}
+</style>
+<section id="kolok" class="band paper">
+ <div class="wrap">
+  <h2>Колоквіум: усі пропуски з відповідями</h2>
+  <p>Пункти взято з твоїх фото (лице і зворот форми «П»). В інших формах ті самі твердження, тільки в іншому порядку, тому вчи <em>за змістом</em>, а не за номером. Формулювання — як у конспекті лектора.</p>
+  <div class="ktools">
+   <button class="btn solid" id="cardMode">Режим карток: сховати відповіді</button>
+   <button class="btn" id="kShuffle">Перемішати</button>
+   <span class="mute" id="kCount"></span>
+  </div>
+  <div class="kgrid" id="kgrid">
+<div class="ksub">Лице форми (пункти 1–14)</div>
+<div class="q" data-id="k1"><p class="qq"><b>1</b>Згідно геометричного означення ймовірності, ймовірністю випадкової події називається відношення ___ до ___.</p><div class="qa"><p>міри (довжини, площі, об'єму) множини елементарних подій, що сприяють події $A$, <b>до</b> міри всієї множини $\Omega$: $\;P(A)=\dfrac{\operatorname{mes}(A)}{\operatorname{mes}(\Omega)}$.</p></div></div>
+<div class="q" data-id="k2"><p class="qq"><b>2</b>Добутком двох подій називається подія, яка полягає в тому, що відбудеться ___ з цих подій.</p><div class="qa"><p><b>кожна</b> (і подія $A$, і подія $B$). Позначення $A\cdot B=A\cap B$.</p></div></div>
+<div class="q" data-id="k3"><p class="qq"><b>3</b>Умовною ймовірністю випадкової події $A$ при умові, що відбулася подія $B$, називається число, рівне ___.</p><div class="qa"><p>$P(A/B)=\dfrac{P(A\cdot B)}{P(B)}$, де $P(B)\ne0$.</p></div></div>
+<div class="q" data-id="k4"><p class="qq"><b>4</b>Для довільних випадкових подій $A$ і $B$ справджується рівність $P(A\cdot B)=$ ___.</p><div class="qa"><p>$P(A)\cdot P(B/A)=P(B)\cdot P(A/B)$ (теорема множення). <span class="note">не плутай: $P(A)P(B)$ — тільки для незалежних!</span></p></div></div>
+<div class="q" data-id="k5"><p class="qq"><b>5</b>Сумою двох подій називається подія, яка полягає в тому, що відбудеться ___ з цих подій.</p><div class="qa"><p><b>хоча б одна</b> (або $A$, або $B$). Позначення $A+B=A\cup B$.</p></div></div>
+<div class="q" data-id="k6"><p class="qq"><b>6</b>Для випадкової величини з функцією розподілу $F(x)$ ймовірність того, що вона менша від $x\in\mathbb R$, дорівнює ___.</p><div class="qa"><p>$F(x)$, бо за означенням $F(x)=P(\xi<x)$.</p></div></div>
+<div class="q" data-id="k7"><p class="qq"><b>7</b>Для випадкової величини $\xi$, що має дисперсію $D\xi$, і сталих $a,b$: $D(a\xi+b)=$ ___.</p><div class="qa"><p>$a^2D\xi$ (стала $b$ зникає, $a$ виходить у квадраті).</p></div></div>
+<div class="q" data-id="k8"><p class="qq"><b>8</b>Центральна гранична теорема стверджує, що сума великої кількості випадкових величин має приблизно ___ розподіл.</p><div class="qa"><p><b>нормальний</b> (для незалежних однаково розподілених величин зі скінченною дисперсією: $P\!\left(\frac{s_n-Ms_n}{\sqrt{Ds_n}}<x\right)\to\Phi(x)$).</p></div></div>
+<div class="q" data-id="k9"><p class="qq"><b>9</b>Інтервальною оцінкою (надійним інтервалом) з надійністю $\gamma$ для математичного сподівання нормального розподілу з невідомою дисперсією є ___, де ___, ___, ___.</p><div class="qa"><p>$\left(\bar x-\dfrac{s}{\sqrt n}\,t_{\frac{1+\gamma}{2}}(n-1);\ \bar x+\dfrac{s}{\sqrt n}\,t_{\frac{1+\gamma}{2}}(n-1)\right)$, де</p><p>$\bar x=\frac1n\sum x_i$ — вибіркове середнє; $s^2=\frac1{n-1}\sum (x_i-\bar x)^2$ — незміщена (виправлена) вибіркова дисперсія; $t_{\frac{1+\gamma}{2}}(n-1)$ — квантиль порядку $\frac{1+\gamma}{2}$ розподілу Стьюдента з $n-1$ ступенями свободи.</p></div></div>
+<div class="q" data-id="k10"><p class="qq"><b>10</b>Згідно закону великих чисел для послідовності випадкових величин $\{\xi_n:n\ge1\}$ виконується ___.</p><div class="qa"><p>$P\!\left(\left|\dfrac1n\sum_{i=1}^n\xi_i-\dfrac1n\sum_{i=1}^nM\xi_i\right|\ge\varepsilon\right)\to0,\ n\to\infty$, для кожного $\varepsilon>0$ (теорема Чебишева: $\xi_n$ незалежні, $D\xi_n\le C$).</p></div></div>
+<div class="q" data-id="k11"><p class="qq"><b>11</b>…тоді згідно критерію Пірсона ($\chi^2$) при ___ основна гіпотеза про розподіл сукупності підтверджується на рівні значущості $\alpha$. Тут статистика критерію дорівнює ___, а критичне значення є квантилем порядку ___ розподілу Пірсона з ___ ступенями свободи.</p><div class="qa"><p>при $\chi^2<\chi^2_{1-\alpha}(k-l-1)$; статистика $\chi^2=\displaystyle\sum_{i=1}^k\frac{(n_i-np_i)^2}{np_i}$, $n=\sum n_i$; порядок $1-\alpha$; ступенів свободи $k-l-1$.</p></div></div>
+<div class="q" data-id="k12"><p class="qq"><b>12</b>Дисперсією випадкової величини $\xi$ є число ___.</p><div class="qa"><p>$D\xi=M(\xi-M\xi)^2$ $\;(=M\xi^2-(M\xi)^2)$.</p></div></div>
+<div class="q" data-id="k13"><p class="qq"><b>13</b>Інтервальною оцінкою з надійністю $\gamma$ для дисперсії нормального розподілу з невідомим математичним сподіванням є ___ ($\chi^2_\alpha(k)$ — квантиль порядку $\alpha$ розподілу Пірсона з $k$ ступенями свободи, $\hat\sigma^2$ — незміщена оцінка дисперсії, $n$ — обсяг вибірки).</p><div class="qa"><p>$\left(\dfrac{(n-1)\hat\sigma^2}{\chi^2_{\frac{1+\gamma}{2}}(n-1)};\ \dfrac{(n-1)\hat\sigma^2}{\chi^2_{\frac{1-\gamma}{2}}(n-1)}\right)$ <span class="note">більший квантиль — у знаменнику лівої межі</span></p></div></div>
+<div class="q" data-id="k14"><p class="qq"><b>14</b>Нехай $(\theta_1;\theta_2)$ надійний інтервал з надійністю $\gamma$ для $\theta$. Основна гіпотеза $H_0:\theta=\theta_0$, альтернативна $H_1:\theta\ne\theta_0$. Основна гіпотеза узгоджується з вибірковими даними, якщо ___, при цьому рівень значущості $\alpha=$ ___.</p><div class="qa"><p>$\theta_0\in(\theta_1;\theta_2)$; $\;\alpha=1-\gamma$.</p></div></div>
+<div class="ksub">Зворот форми</div>
+<div class="q" data-id="k15"><p class="qq"><b>15</b>Точкова оцінка $\hat\theta_n$ параметра $\theta$ розподілу генеральної сукупності називається консистентною, якщо ___.</p><div class="qa"><p>вона збігається до $\theta$ за ймовірністю: для кожного $\varepsilon>0$ $\;P(|\hat\theta_n-\theta|>\varepsilon)\to0$ при $n\to\infty$.</p></div></div>
+<div class="q" data-id="k16"><p class="qq"><b>16</b>У випадкової величини існує щільність розподілу, якщо її функцію розподілу $F(x)$ можна подати у вигляді ___, при цьому щільність $f(x)=$ ___.</p><div class="qa"><p>$F(x)=\displaystyle\int_{-\infty}^{x}f(y)\,dy$; $\;f(x)=F'(x)$ (у точках, де існує похідна).</p></div></div>
+<div class="q" data-id="k17"><p class="qq"><b>17</b>Щільність розподілу стандартно нормально розподіленої випадкової величини задається функцією ___.</p><div class="qa"><p>$\varphi(x)=\dfrac{1}{\sqrt{2\pi}}\,e^{-x^2/2},\ x\in\mathbb R$.</p></div></div>
+<div class="q" data-id="k18"><p class="qq"><b>18</b>Математичне сподівання квадрату абсолютно неперервної величини $\xi$ зі щільністю $f(x)$ обчислюється за формулою ___.</p><div class="qa"><p>$M\xi^2=\displaystyle\int_{-\infty}^{+\infty}x^2f(x)\,dx$.</p></div></div>
+<div class="q" data-id="k19"><p class="qq"><b>19</b>Для двох незалежних величин $\xi$ та $\eta$, що мають $M\xi$, $M\eta$, і сталих $a,b$: $M(a\xi\eta+b)=$ ___.</p><div class="qa"><p>$a\,M\xi\cdot M\eta+b$.</p></div></div>
+<div class="q" data-id="k20"><p class="qq"><b>20</b>Незміщена оцінка $\hat\theta_n$ параметра $\theta$ є оптимальною (ефективною), якщо в порівнянні з іншими незміщеними оцінками цього параметра ___.</p><div class="qa"><p>вона має <b>найменшу дисперсію</b>: $D\hat\theta_n\le D\tilde\theta_n$ для будь-якої іншої незміщеної оцінки $\tilde\theta_n$.</p></div></div>
+<div class="q" data-id="k21"><p class="qq"><b>21</b>За формулою Байєса умовна ймовірність гіпотези $H_k$ при умові, що відбулася подія $A$, дорівнює ___, де ___.</p><div class="qa"><p>$P(H_k/A)=\dfrac{P(H_k)\,P(A/H_k)}{\sum_{i=1}^nP(H_i)\,P(A/H_i)}$, де $H_1,\dots,H_n$ — повна група подій (гіпотез), $P(H_i)\ne0$; знаменник — це $P(A)$ за формулою повної ймовірності.</p></div></div>
+<div class="q" data-id="k22"><p class="qq"><b>22</b>Ймовірність протилежної події до події $A$ дорівнює $P(\overline A)=$ ___.</p><div class="qa"><p>$1-P(A)$. <span class="note">на фото тут вписано щось інше — це помилка</span></p></div></div>
+<div class="q" data-id="k23"><p class="qq"><b>23</b>Математичним сподіванням дискретної випадкової величини $\xi$, для якої $P(\xi=x_i)=p_i$, є $M\xi=$ ___.</p><div class="qa"><p>$\displaystyle\sum_i x_ip_i$.</p></div></div>
+<div class="q" data-id="k24"><p class="qq"><b>24</b>Незміщеною інтервальною оцінкою рівня $\gamma$ параметра $\theta$ називається $(\hat\theta_1;\hat\theta_2)$, для якого ___.</p><div class="qa"><p>$P(\hat\theta_1<\theta<\hat\theta_2)=\gamma$, де $\hat\theta_1,\hat\theta_2$ — функції вибірки (інтервал з ймовірністю $\gamma$ накриває справжнє $\theta$).</p></div></div>
+<div class="ksub">Може трапитись в інших формах</div>
+<div class="q" data-id="k25"><p class="qq"><b>+</b>Класичне означення ймовірності: $P(A)=$ ___.</p><div class="qa"><p>$\dfrac{m}{n}$ — відношення кількості елементарних подій, що сприяють $A$, до кількості всіх рівноможливих елементарних подій.</p></div></div>
+<div class="q" data-id="k26"><p class="qq"><b>+</b>$P(A+B)=$ ___ для довільних подій; події $A$ і $B$ незалежні, якщо ___.</p><div class="qa"><p>$P(A)+P(B)-P(AB)$; незалежні, якщо $P(AB)=P(A)P(B)$.</p></div></div>
+<div class="q" data-id="k27"><p class="qq"><b>+</b>Формула повної ймовірності: $P(A)=$ ___.</p><div class="qa"><p>$\displaystyle\sum_{i=1}^nP(A/H_i)P(H_i)$, $H_i$ — повна група подій.</p></div></div>
+<div class="q" data-id="k28"><p class="qq"><b>+</b>$P(a\le\xi<b)=$ ___ через $F$ і через щільність.</p><div class="qa"><p>$F(b)-F(a)=\displaystyle\int_a^bf(x)\,dx$.</p></div></div>
+<div class="q" data-id="k29"><p class="qq"><b>+</b>$M(a\xi+b)=$ ___; для незалежних $D(\xi+\eta)=$ ___; $\sigma(\xi)=$ ___.</p><div class="qa"><p>$aM\xi+b$; $\;D\xi+D\eta$; $\;\sqrt{D\xi}$.</p></div></div>
+<div class="q" data-id="k30"><p class="qq"><b>+</b>Оцінка $\hat\theta$ параметра $\theta$ незміщена, якщо ___. Помилка першого роду — це ___.</p><div class="qa"><p>$M\hat\theta=\theta$. Помилка І роду: $H_0$ відхиляють, коли вона правильна (її ймовірність = $\alpha$); ІІ роду: $H_0$ не відхиляють, коли правильна $H_1$.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.vtask{border-bottom:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px}
+.vtask .n{font-family:Rubik,sans-serif;font-weight:700;color:var(--red)}
+.vtask .vh{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:800px){.vtask{grid-template-columns:1fr}}
+</style>
+<section id="variants" class="band">
+ <div class="wrap">
+  <h2>Мої варіанти: розв'язки у форматі аркуша</h2>
+  <p class="mute">Варіанти 12, 18, 8 і 7 з твоїх фото. Праворуч розв'язок з етапами, як його треба записати. Спершу спробуй покроково сам: кнопка під умовою ховає готовий запис і відкриває етапи по одному.</p>
+  <div class="tabs" id="vtabs" role="tablist"></div>
+  <div id="vbody"></div>
+ </div>
+</section>
+<style>
+#ideas{background:var(--panel);border-top:2px solid var(--red)}
+.igrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.idea{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px}
+.idea.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px}
+.fig{position:relative;min-height:340px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Golos Text",sans-serif;fill:var(--ink)}
+@media(max-width:760px){.igrid{grid-template-columns:1fr}.idea.wide{grid-template-columns:1fr}}
+</style>
+<section id="ideas" class="band">
+ <div class="wrap">
+  <h2>Розуміння: що насправді відбувається</h2>
+  <div class="igrid">
+   <div class="idea wide">
+    <div>
+     <h3>Що означає «надійність 0.95»</h3>
+     <p>Справжнє середнє $a$ — одне конкретне число, воно не випадкове. Випадкова — вибірка, а значить і інтервал, побудований за нею. «Надійність 0.95» означає: якщо багато разів брати нову вибірку і будувати інтервал тим самим рецептом, приблизно 95% інтервалів накриють $a$.</p>
+     <p>Праворуч — 40 вибірок по $n=25$ з $N(10;\,2^2)$ і для кожної інтервал $\bar x\pm\frac{2}{5}\cdot1.96$. Червоні промахнулися.</p>
+     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button class="btn solid" id="simBtn">Ще 40 вибірок</button><select id="simG" aria-label="Надійність"><option value="0.8">γ = 0.80</option><option value="0.95" selected>γ = 0.95</option><option value="0.99">γ = 0.99</option></select></div>
+     <p id="simTxt" style="margin-top:10px;font-weight:600"></p>
+     <p class="mute">Зверни увагу: більша надійність → ширші інтервали. За впевненість платимо точністю. Більше $n$ → вужчі (ділимо на $\sqrt n$).</p>
+    </div>
+    <div class="fig" id="simFig"><svg id="simSvg" role="img" aria-label="Сорок надійних інтервалів навколо справжнього середнього"></svg></div>
+   </div>
+   <div class="idea"><h3>Ймовірність і статистика — два напрямки</h3><p><b>Теорія ймовірностей</b>: модель відома (щільність, таблиця розподілу) → рахуємо, що буде. Це задачі 1–3.</p><p><b>Статистика</b>: є дані, модель невідома → робимо висновки про неї: оцінюємо параметри (задача 4) і перевіряємо припущення (задача 5). Зв'язує їх ЦГТ: вона каже, як поводиться $\bar x$, і тому ми можемо будувати інтервали.</p></div>
+   <div class="idea"><h3>Байєс — оновлення думки після факту</h3><p>До спостереження ймовірність, що працювала лише друга станція, $p(1-p)$. Ми дізнались, що ціль виявлено — це вибиває гіпотезу «жодна не працювала» і робить «обидві» вагомішою. Формула Байєса перерозподіляє ймовірності пропорційно до $P(H_i)\cdot P(A/H_i)$: «наскільки гіпотеза була ймовірна» × «наскільки добре вона пояснює факт».</p></div>
+   <div class="idea"><h3>Функція розподілу і щільність</h3><p>$F(x)=P(\xi<x)$ — накопичена ймовірність зліва від $x$; вона росте від 0 до 1. Щільність $f=F'$ — не ймовірність, а «густина»: ймовірність потрапити в проміжок дорівнює <em>площі</em> під $f$ над ним. Тому $\int f=1$, і там, де $f=0$, ймовірності немає.</p></div>
+   <div class="idea"><h3>$M\xi$, $D\xi$, $\sigma$</h3><p>$M\xi$ — центр мас розподілу, «середнє в довгій серії». $D\xi$ — середній квадрат відхилення від центру, міра розкиду. $\sigma=\sqrt{D\xi}$ — той самий розкид, але в одиницях самої величини. Звідси $D(a\xi+b)=a^2D\xi$: зсув на $b$ розкиду не змінює, розтяг у $a$ разів множить квадрат на $a^2$.</p></div>
+   <div class="idea"><h3>ЗВЧ і ЦГТ</h3><p><b>Закон великих чисел</b>: середнє арифметичне багатьох незалежних спостережень прямує (за ймовірністю) до математичного сподівання. Тому частота ≈ ймовірність, а $\bar x$ — хороша оцінка $a$.</p><p><b>ЦГТ</b> уточнює, наскільки $\bar x$ відхиляється: сума багатьох незалежних доданків майже нормальна, тож $\bar x\approx N(a,\sigma^2/n)$.</p></div>
+   <div class="idea"><h3>Властивості оцінок</h3><p><b>Незміщена</b> ($M\hat\theta=\theta$): немає систематичної похибки, в середньому влучає. <b>Консистентна</b>: з ростом $n$ майже напевно потрапляє як завгодно близько до $\theta$. <b>Ефективна (оптимальна)</b>: серед незміщених має найменшу дисперсію, тобто найменше «тремтить». Тому $s^2$ ділять на $n-1$: з $\frac1n$ оцінка дисперсії систематично занижена.</p></div>
+   <div class="idea"><h3>Логіка перевірки гіпотез</h3><p>Припускаємо $H_0$ і рахуємо статистику, розподіл якої при $H_0$ відомий. Критична область $D$ — значення, які при $H_0$ трапляються з ймовірністю лише $\alpha$. Якщо статистика туди потрапила — або сталося «практично неможливе», або $H_0$ хибна; обираємо друге. $\alpha$ — це ймовірність помилки першого роду (відкинути правильну $H_0$).</p></div>
+   <div class="idea"><h3>Чому $\chi^2$ Пірсона працює</h3><p>Якщо $H_0$ правильна, частоти $n_i$ близькі до очікуваних $np_i$. Статистика складає квадрати відхилень, нормовані на очікуване, тому великі значення означають погану згоду. Теорема Пірсона: при $H_0$ і великих $n$ вона має розподіл $\chi^2$ з $k-1$ ступенями свободи; кожен параметр, оцінений за вибіркою, забирає ще один ($k-l-1$). Умова: $np_i\ge10$, інакше об'єднуй сусідні групи.</p></div>
+   <div class="idea"><h3>Інтервал ↔ гіпотеза</h3><p>Надійний інтервал з надійністю $\gamma$ — це всі значення $\theta_0$, які критерій з рівнем $\alpha=1-\gamma$ не відкинув би. Тому на колоквіумі: $H_0:\theta=\theta_0$ узгоджується з даними, якщо $\theta_0$ лежить в інтервалі. Так само в задачі 5 про дисперсію приладу: прилад якісний, якщо весь інтервал для $\sigma^2$ нижче 9.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.qcalc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.qform{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.qform label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.qres{font-family:Rubik,sans-serif;font-size:clamp(36px,6vw,56px);color:var(--pen);line-height:1.1;margin:14px 0 4px;overflow-wrap:anywhere}
+.qt{width:100%;border-collapse:collapse;font-size:15px}
+.qt th,.qt td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qt th:first-child,.qt td:first-child{text-align:left}
+@media(max-width:760px){.qcalc{grid-template-columns:1fr}}
+</style>
+<section id="tables" class="band paper">
+ <div class="wrap">
+  <h2>Квантилі: калькулятор і шпаргалка</h2>
+  <div class="qcalc">
+   <div>
+    <div class="qform">
+     <label for="qd">Розподіл<select id="qd" style="width:12em"><option value="u">нормальний, $u_p$</option><option value="t">Стьюдента, $t_p(k)$</option><option value="c" selected>Пірсона, $\chi^2_p(k)$</option></select></label>
+     <label for="qp">Порядок p<input type="text" id="qp" value="0.975" inputmode="decimal"></label>
+     <label for="qk">Ступені k<input type="text" id="qk" value="323" inputmode="numeric"></label>
+    </div>
+    <div class="qres" id="qres"></div>
+    <p class="mute" id="qnote"></p>
+    <p>Порядок квантиля для надійного інтервалу: $\frac{1+\gamma}{2}$ (і $\frac{1-\gamma}{2}$ для лівої межі $\chi^2$). Для критерію з рівнем $\alpha$: двосторонній — $1-\frac\alpha2$, $\chi^2$ Пірсона — $1-\alpha$.</p>
+   </div>
+   <div class="scroll"><table class="qt"><thead><tr><th>γ</th><th>$\frac{1+\gamma}2$</th><th>$u$</th><th>$t(120)$</th><th>$\chi^2(3)$ при $\alpha=1-\gamma$</th></tr></thead><tbody id="qtab"></tbody></table>
+   <p class="mute" style="margin-top:8px">Значення з дошки для звірки: $t_{0.9995}(29)=3.66$, $\chi^2_{0.99}(3)=11.34$.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band" style="border-top:1px solid var(--line)"><div class="wrap mute">Джерела: конспект «Теорія ймовірностей і математична статистика» (Осипчук, Шевчук, 2019) і нове видання зі вправами, нотатки з дошки, варіанти контрольної 7, 8, 12, 18. Квантилі пораховано чисельно, вони збігаються з табличними до 3–4 знаків.</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const R=String.raw;
+const $=s=>document.querySelector(s);
+const tex=el=>{try{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}catch(e){}};
+const fx=(x,d=4)=>{let s=(+x).toFixed(d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s==='-0'?'0':s};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* numeric core */
+function lgam(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5];let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const v of c)s+=v/++y;return -t+Math.log(2.5066282746310005*s/x)}
+function gP(a,x){if(x<=0)return 0;if(x<a+1){let ap=a,sum=1/a,del=sum;for(let n=0;n<500;n++){ap++;del*=x/ap;sum+=del;if(Math.abs(del)<Math.abs(sum)*1e-15)break}return sum*Math.exp(-x+a*Math.log(x)-lgam(a))}let b=x+1-a,c=1e300,d=1/b,h=d;for(let i=1;i<500;i++){const an=-i*(i-a);b+=2;d=an*d+b;if(Math.abs(d)<1e-300)d=1e-300;c=b+an/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-15)break}return 1-Math.exp(-x+a*Math.log(x)-lgam(a))*h}
+function bcf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-300)d=1e-300;d=1/d;let h=d;for(let m=1;m<500;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<1e-15)break}return h}
+function ibeta(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*bcf(a,b,x)/a:1-bt*bcf(b,a,1-x)/b}
+const Phi=x=>.5+(x>=0?.5:-.5)*gP(.5,x*x/2);
+const chiF=(x,k)=>x<=0?0:gP(k/2,x/2);
+const tF=(t,k)=>{const v=.5*ibeta(k/2,.5,k/(k+t*t));return t>0?1-v:v};
+const fF=(x,a,b)=>x<=0?0:ibeta(a/2,b/2,a*x/(a*x+b));
+function inv(F,p,lo,hi){while(F(hi)<p)hi*=2;for(let i=0;i<200;i++){const m=(lo+hi)/2;if(F(m)<p)lo=m;else hi=m}return (lo+hi)/2}
+const uq=p=>inv(Phi,p,-40,40);
+const tq=(p,k)=>inv(t=>tF(t,k),p,-1e4,1e4);
+const cq=(p,k)=>inv(x=>chiF(x,k),p,0,k+20*Math.sqrt(2*k)+50);
+const fq=(p,a,b)=>inv(x=>fF(x,a,b),p,0,50);
+const wh=(p,k)=>k*(1-2/(9*k)+uq(p)*Math.sqrt(2/(9*k)))**3;
+const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};
+
+function rng(seed){let a=seed>>>0;return()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+const pickFrom=(r,a)=>a[Math.floor(r()*a.length)];
+const rint=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const r2=(r,a,b)=>Math.round((a+(b-a)*r())*100)/100;
+
+/* stages: S(title, thought, written line, ...asks); ask = {lab, ans, rel?, yn?, fin?} */
+const S=(h,q,w,...ask)=>({h,q,w,ask});
+const A=(lab,ans,o={})=>Object.assign({lab,ans},o);
+const YN=[{v:'yes',t:'Так'},{v:'no',t:'Ні'}];
+const parseN=v=>parseFloat(String(v).replace(',','.').trim());
+const okNum=(f,v)=>{const x=parseN(v);if(!isFinite(x))return false;const tol=Math.max(f.abs??.002,Math.abs(f.ans)*(f.rel||.005));return Math.abs(x-f.ans)<=tol};
+const okF=(f,v)=>f.yn?v===f.ans:okNum(f,v);
+const inputHTML=(f,id)=>f.yn?`<select id="${id}"><option value="">—</option>${YN.map(o=>`<option value="${o.v}">${o.t}</option>`).join('')}</select>`:`<input type="text" id="${id}" inputmode="decimal" autocomplete="off">`;
+const finals=t=>t.stages.flatMap(s=>s.ask.filter(a=>a.fin));
+function writeHTML(t){return `<div class="given">${t.given}</div><ol class="wl">${t.stages.map(s=>`<li><b>${s.h}.</b> ${s.q?`<span class="think">${s.q}</span>`:''}<div class="w">${s.w}</div></li>`).join('')}</ol><div class="ans">Відповідь: ${t.short}</div>`}
+function stepHTML(t,k){return `<div class="given">${t.given}</div><ol class="steps" data-k="${k}">${t.stages.map((s,j)=>`<li class="st ${j?'lock':'cur'}" data-j="${j}"><div class="sh">${s.h}</div><div class="sb">${s.q?`<div class="think">${s.q}</div>`:''}${s.ask.length?`<div class="fields">${s.ask.map((f,i)=>`<label for="a${k}_${j}_${i}">${f.lab}${inputHTML(f,`a${k}_${j}_${i}`)}</label>`).join('')}</div>`:''}<div class="sbtns">${s.ask.length?`<button class="btn sgo">Перевірити</button><button class="btn ghost sshow">Показати запис</button>`:`<button class="btn snext">Записати й далі</button>`}</div><div class="sv"></div><div class="w" hidden>${s.w}</div></div></li>`).join('')}</ol><div class="ans fin" hidden>Відповідь: ${t.short}</div>`}
+function quickHTML(t,k){const F=finals(t);return `<div class="fields">${F.map((f,i)=>`<label for="q${k}_${i}">${f.lab}${inputHTML(f,`q${k}_${i}`)}</label>`).join('')}<div><button class="btn qgo">Перевірити</button></div></div><div class="sv"></div><details class="sol"><summary>Показати розв'язок з етапами</summary>${writeHTML(t)}</details>`}
+function advance(li){li.classList.remove('cur');li.classList.add('done');li.querySelector('.w').hidden=false;const b=li.querySelector('.sbtns');if(b)b.remove();const nx=li.nextElementSibling;if(nx){nx.classList.remove('lock');nx.classList.add('cur')}else{const box=li.closest('.steps').parentElement.querySelector('.fin');if(box)box.hidden=false}}
+function bindTasks(root,reg){root.addEventListener('click',e=>{
+ const b=e.target.closest('.sgo,.sshow,.snext,.qgo');if(!b)return;
+ if(b.classList.contains('qgo')){const box=b.closest('[data-task]');const t=reg[box.dataset.task];const F=finals(t);let ok=0;F.forEach((f,i)=>{const el=box.querySelector(`#q${box.dataset.task}_${i}`);const g=okF(f,el.value);el.classList.toggle('ok',g);el.classList.toggle('bad',!g);ok+=g});const v=box.querySelector('.sv');const all=ok===F.length;v.className='sv '+(all?'ok':'bad');v.textContent=all?'Правильно ✓':`Правильно ${ok} з ${F.length}. Відкрий розв'язок і знайди етап, де розійшлося.`;box.dataset.ok=all?1:0;return}
+ const li=b.closest('.st'),k=li.closest('.steps').dataset.k,t=reg[k],j=+li.dataset.j,s=t.stages[j];
+ if(b.classList.contains('sgo')){let ok=0;s.ask.forEach((f,i)=>{const el=li.querySelector(`#a${k}_${j}_${i}`);const g=okF(f,el.value);el.classList.toggle('ok',g);el.classList.toggle('bad',!g);ok+=g});const v=li.querySelector('.sv');if(ok<s.ask.length){v.className='sv bad';v.textContent='Не сходиться. Перечитай думку вище, перерахуй або натисни «Показати запис».';return}v.className='sv ok';v.textContent='Так ✓';}
+ if(b.classList.contains('sshow')){s.ask.forEach((f,i)=>{const el=li.querySelector(`#a${k}_${j}_${i}`);el.value=f.yn?f.ans:fx(f.ans)});const v=li.querySelector('.sv');v.className='sv';v.textContent='Звір свій хід із записом нижче.'}
+ advance(li)})}
+/* ---------- task 1: Bayes ---------- */
+const SC={
+ radar:{cond:P=>`Дві радіолокаційні станції вмикаються незалежно одна від одної з ймовірністю ${P.p}. Коли вони працюють разом, ціль виявляється стовідсотково, перша з них сама виявляє ціль у ${fx(P.p1*100,0)}% випадків, а друга — тільки в ${fx(P.p2*100,0)}%. У один з випадково взятих днів була виявлена ціль цими станціями. Яка ймовірність того, що ціль була виявлена тільки ${P.w===2?'другою':'першою'} станцією?`,a:'перша',b:'друга',ev:'ціль виявлено',who:'станція'},
+ pipe:{cond:P=>`Через дві труби наповнюється басейн водою. За визначений час разом вони завжди наповнюють басейн, через першу трубу басейн може наповнитись за цей час у ${fx(P.p1*100,0)}% випадків, а через другу — тільки в ${fx(P.p2*100,0)}%. Труби використовуються для наповнення басейну незалежно одна від одної з ймовірністю ${P.p}. У один з випадково взятих днів басейн було наповнено за визначений час. Яка ймовірність того, що його наповнили тільки через ${P.w===2?'другу':'першу'} трубу?`,a:'перша',b:'друга',ev:'басейн наповнено',who:'труба'},
+ sis:{cond:P=>`Дві сестри ходять в ліс по чорниці з відерком. Разом вони завжди набирають повне відерко, старша сестра сама може набрати відерко в ${fx(P.p1*100,0)}% випадків, а молодша — тільки в ${fx(P.p2*100,0)}%. Мама може залишити дочок вдома незалежно одну від одної з ймовірністю ${fx(1-P.p,2)}. У один з випадково взятих днів було назбирано повне відро чорниць. Яка ймовірність того, що його назбирала сама ${P.w===1?'старша':'молодша'} сестра?`,a:'старша',b:'молодша',ev:'відро повне',who:'сестра'}
+};
+function T1(P){const p=P.p,q=1-p,H=[p*p,p*q,q*p,q*q],Ac=[1,P.p1,P.p2,0];const PA=H.reduce((s,h,i)=>s+h*Ac[i],0);const k=P.w;const ans=H[k]*Ac[k]/PA;const s=SC[P.sc];const sis=P.sc==='sis';
+ const given=sis?R`<b>Дано:</b> $q=${fx(q,2)}$ — ймовірність, що сестру залишать вдома; $p_1=${P.p1}$ (старша сама), $p_2=${P.p2}$ (молодша сама), разом — 1. <b>Знайти:</b> $P(H_${k+1}/A)$.`:R`<b>Дано:</b> $p=${p}$ — ймовірність, що ${s.who} працює; $p_1=${P.p1}$ (лише перша), $p_2=${P.p2}$ (лише друга), разом — 1. <b>Знайти:</b> $P(H_${k+1}/A)$.`;
+ const st=[S('Розпізнати тип','Відомо, що результат стався, а питають, хто його дав. Це «причина за наслідком» — формула Байєса. Спершу виписую всі можливі варіанти, хто працював.',R`$A$ — ${s.ev}. Гіпотези: $H_1$ — обидві, $H_2$ — лише ${s.a}, $H_3$ — лише ${s.b}, $H_4$ — жодна. Вони несумісні й утворюють повну групу.`)];
+ if(sis)st.push(S('Ймовірність «працює»','Пастка: дано ймовірність залишитись удома. Мені потрібна ймовірність, що сестра піде до лісу.',R`$p=1-q=1-${fx(q,2)}=${fx(p,2)}$.`,A('p',p)));
+ st.push(S('Ймовірності гіпотез','Учасники незалежні, тож множу: «обидві» — $p\\cdot p$, «лише одна» — $p(1-p)$, «жодна» — $(1-p)^2$. Контроль: сума дорівнює 1.',R`$P(H_1)=${fx(p,2)}^2=${fx(H[0],6)}$, $P(H_2)=P(H_3)=${fx(p,2)}\cdot${fx(q,2)}=${fx(H[1],6)}$, $P(H_4)=${fx(q,2)}^2=${fx(H[3],6)}$; сума $=1$.`,A(`P(H${k+1})`,H[k])));
+ st.push(S('Умовні ймовірності події','Що буде з результатом за кожної гіпотези? Беру числа з умови; якщо ніхто не працював, результату немає.',R`$P(A/H_1)=1$, $P(A/H_2)=${P.p1}$, $P(A/H_3)=${P.p2}$, $P(A/H_4)=0$.`));
+ st.push(S('Формула повної ймовірності','Сумую «гіпотеза × шанс результату при ній».',R`$P(A)=${fx(H[0],6)}\cdot1+${fx(H[1],6)}\cdot${P.p1}+${fx(H[2],6)}\cdot${P.p2}+${fx(H[3],6)}\cdot0=${fx(PA,6)}$.`,A('P(A)',PA)));
+ st.push(S('Формула Байєса','Шукана ймовірність — це частка моєї гіпотези в $P(A)$.',R`$P(H_${k+1}/A)=\dfrac{P(H_${k+1})P(A/H_${k+1})}{P(A)}=\dfrac{${fx(H[k],6)}\cdot${Ac[k]}}{${fx(PA,6)}}=\dfrac{${fx(H[k]*Ac[k],6)}}{${fx(PA,6)}}\approx${fx(ans)}$.`,A('Відповідь',ans,{fin:1})));
+ st.push(S('Перевірка','Чи між 0 і 1? Як змінилась ймовірність гіпотези після того, як ми дізналися результат?',R`$0<${fx(ans)}<1$ ✓. До досліду $P(H_${k+1})=${fx(H[k])}$, після — ${fx(ans)}: результат ${ans<H[k]?'зменшив':'збільшив'} її, бо ${ans<H[k]?'частіше його дають обидві разом':'гіпотеза «жодна» відпала'}.`));
+ return{cond:s.cond(P),given,stages:st,short:R`$\approx${fx(ans)}$`}}
+const G1=r=>{const sc=pickFrom(r,['radar','pipe','sis']);const p=sc==='sis'?+(1-r2(r,.1,.3)).toFixed(2):r2(r,.1,.3);return{sc,p,p1:r2(r,.4,.7),p2:r2(r,.05,.18),w:pickFrom(r,[1,2])}};
+
+/* ---------- task 2: density ---------- */
+const LAM=[{l:Math.SQRT2/4,f:R`\frac{1}{4\sqrt2}\exp\left\{-\frac{\sqrt2}{4}|x|\right\}`,lt:R`\frac{\sqrt2}{4}`},{l:.5,f:R`\frac14e^{-|x|/2}`,lt:R`\frac12`},{l:1/3,f:R`\frac16e^{-|x|/3}`,lt:R`\frac13`},{l:.25,f:R`\frac18e^{-|x|/4}`,lt:R`\frac14`}];
+const LO=[{v:-4/3,t:R`-\frac43`},{v:-1,t:'-1'},{v:-2,t:'-2'},{v:-1.5,t:R`-\frac32`}];
+function T2(P){if(P.kind==='par'){const a=P.a,a3=a**3,b=P.b,c=Math.max(P.lo,0);const F=x=>x<=0?0:x>=a?1:(3*a*x*x-2*x**3)/a3;const ans=F(b)-F(P.lo);const Fb=3*a*b*b-2*b**3,Fc=3*a*c*c-2*c**3;
+ const cond=R`Випадкова величина $\xi$ має щільність розподілу $$f(x)=\begin{cases}-\frac{6}{${a3}}(x^2-${a}x),&x\in(0;${a}),\\0,&x\notin(0;${a}).\end{cases}$$ Знайти $P(${P.lo}\le\xi<${b})$.`;
+ const given=R`<b>Дано:</b> $f(x)=\frac{6}{${a3}}(${a}x-x^2)$ на $(0;${a})$, поза ним 0. <b>Знайти:</b> $P(${P.lo}\le\xi<${b})$.`;
+ const st=[S('Ймовірність як площа','Ймовірність потрапити в проміжок — інтеграл щільності по ньому. Але там, де $f=0$, площі немає, тож обрізаю межі до $(0;'+a+')$.',R`$P(${P.lo}\le\xi<${b})=\displaystyle\int_{${P.lo}}^{${b}}f(x)\,dx=\int_{${c}}^{${b}}\frac{6}{${a3}}(${a}x-x^2)\,dx$.`),
+ S('Первісна','Виношу сталу, інтегрую почленно: $\\int x\\,dx=\\frac{x^2}2$, $\\int x^2dx=\\frac{x^3}3$.',R`$\frac{6}{${a3}}\left(\frac{${a}x^2}{2}-\frac{x^3}{3}\right)=\frac{3\cdot${a}x^2-2x^3}{${a3}}$.`),
+ S('Підстановка меж','Верхня межа мінус нижня. Рахую чисельник окремо, щоб не загубити знак.',R`$\dfrac{3\cdot${a}\cdot${b}^2-2\cdot${b}^3${c?`-(3\\cdot${a}\\cdot${c}^2-2\\cdot${c}^3)`:''}}{${a3}}=\dfrac{${Fb-Fc}}{${a3}}\approx${fx(ans)}$.`,A('Ймовірність',ans,{fin:1})),
+ S('Перевірка','Чи між 0 і 1? Контроль щільності: на всьому $(0;'+a+')$ та сама формула має дати 1.',R`$0<${fx(ans)}<1$ ✓; $\frac{3\cdot${a}^3-2\cdot${a}^3}{${a3}}=1$ ✓.`)];
+ return{cond,given,stages:st,short:R`$\approx${fx(ans)}$`}}
+ const L=LAM[P.li],l=L.l,lo=LO[P.loi],b=P.b;const p1=.5*(1-Math.exp(l*lo.v)),p2=.5*(1-Math.exp(-l*b)),ans=p1+p2;
+ const cond=R`Випадкова величина $\xi$ має щільність розподілу $$f(x)=${L.f}.$$ Знайти $P\left(${lo.t}\le\xi<${b}\right)$.`;
+ const given=R`<b>Дано:</b> $f(x)=${L.f}$, $x\in\mathbb R$. <b>Знайти:</b> $P\left(${lo.t}\le\xi<${b}\right)$.`;
+ const st=[S('Впізнати щільність','Модуль у показнику: це розподіл Лапласа $\\frac\\lambda2e^{-\\lambda|x|}$. Модуль змушує розбити інтеграл у нулі.',R`$\lambda=${L.lt}\approx${fx(l)}$; $P=\displaystyle\int_{${lo.t}}^{0}\frac\lambda2e^{\lambda x}dx+\int_0^{${b}}\frac\lambda2e^{-\lambda x}dx$.`),
+ S('Ліва частина','При $x<0$ маємо $|x|=-x$. Первісна $\\frac12e^{\\lambda x}$.',R`$\frac12\left(1-e^{\lambda\cdot(${lo.t})}\right)=\frac12(1-e^{-${fx(-l*lo.v)}})=\frac12(1-${fx(Math.exp(l*lo.v))})=${fx(p1)}$.`,A('Ліва частина',p1)),
+ S('Права частина','При $x>0$ маємо $|x|=x$. Первісна $-\\frac12e^{-\\lambda x}$.',R`$\frac12\left(1-e^{-\lambda\cdot${b}}\right)=\frac12(1-${fx(Math.exp(-l*b))})=${fx(p2)}$.`,A('Права частина',p2)),
+ S('Сума і перевірка','Складаю. Кожна половина менша за ½, тож сума менша за 1.',R`$P=${fx(p1)}+${fx(p2)}\approx${fx(ans)}$.`,A('Ймовірність',ans,{fin:1}))];
+ return{cond,given,stages:st,short:R`$\approx${fx(ans)}$`}}
+const G2=r=>{if(r()<.75){const a=pickFrom(r,[6,8,9,10,12]);return{kind:'par',a,lo:pickFrom(r,[-1,-1,-2,1]),b:rint(r,Math.ceil(a/2),a-1)}}return{kind:'lap',li:rint(r,0,3),loi:rint(r,0,3),b:pickFrom(r,[2,3,4,6,8])}};
+
+/* ---------- task 3: discrete ---------- */
+function T3(P){const{x,p}=P;const E=x.reduce((s,v,i)=>s+v*p[i],0),E2=x.reduce((s,v,i)=>s+v*v*p[i],0),D=E2-E*E,Sg=Math.sqrt(D);
+ const askT={sigma:R`середнє квадратичне відхилення $\sigma(\xi)$`,D:R`дисперсію $D\xi$`,E2:R`математичні сподівання $M\xi$ і $M\xi^2$`}[P.ask];
+ const tbl=`<div class="scroll"><table class="pick" style="width:auto"><tr><td>$x_k$</td>${x.map(v=>`<td>${v}</td>`).join('')}</tr><tr><td>$p_k$</td>${p.map(v=>`<td>${v}</td>`).join('')}</tr></table></div>`;
+ const cond=R`Задано закон розподілу дискретної випадкової величини $\xi$: ${tbl}Знайти ${askT}.`;
+ const given=R`<b>Дано:</b> таблиця розподілу $\xi$. <b>Знайти:</b> ${{sigma:R`$\sigma(\xi)$`,D:R`$D\xi$`,E2:R`$M\xi$, $M\xi^2$`}[P.ask]}.`;
+ const fE=x.map((v,i)=>`(${v})\\cdot${p[i]}`).join('+'),fE2=x.map((v,i)=>`${v*v}\\cdot${p[i]}`).join('+');
+ const st=[S('Перевірити таблицю','Це закон розподілу, тож сума ймовірностей має бути 1. Якщо ні — помилка в умові або в переписуванні.',R`$\sum p_k=${p.join('+')}=${fx(p.reduce((a,b)=>a+b,0),2)}$ ✓`),
+ S('Математичне сподівання','Центр мас: сума «значення × ймовірність». Від\'ємні значення беру зі знаком.',R`$M\xi=\sum x_kp_k=${fE}=${fx(E)}$.`,A('Mξ',E,{fin:P.ask==='E2'?1:0})),
+ S('Другий момент','Ті самі ймовірності, але значення в квадраті (усі додатні).',R`$M\xi^2=\sum x_k^2p_k=${fE2}=${fx(E2)}$.`,A('Mξ²',E2,{fin:P.ask==='E2'?1:0}))];
+ if(P.ask!=='E2')st.push(S('Дисперсія','Формула $D\\xi=M\\xi^2-(M\\xi)^2$. Результат не може бути від\'ємним.',R`$D\xi=${fx(E2)}-(${fx(E)})^2=${fx(E2)}-${fx(E*E)}=${fx(D)}$.`,A('Dξ',D,{fin:P.ask==='D'?1:0})));
+ if(P.ask==='sigma')st.push(S('Середнє квадратичне відхилення','Корінь з дисперсії — той самий розкид, але в одиницях $\\xi$.',R`$\sigma(\xi)=\sqrt{${fx(D)}}\approx${fx(Sg)}$.`,A('σ(ξ)',Sg,{fin:1})));
+ const short=P.ask==='E2'?R`$M\xi=${fx(E)}$, $M\xi^2=${fx(E2)}$`:P.ask==='D'?R`$D\xi=${fx(D)}$`:R`$\sigma(\xi)\approx${fx(Sg)}$`;
+ return{cond,given,stages:st,short}}
+const G3=r=>{const xs=new Set();while(xs.size<4)xs.add(rint(r,-6,5));const x=[...xs].sort((a,b)=>a-b);let w=[1,2,3,4].map(()=>rint(r,5,40));const t=w.reduce((a,b)=>a+b,0);let p=w.map(v=>Math.round(v/t*100));p[3]=100-p[0]-p[1]-p[2];if(p[3]<=0)p=[25,25,25,25];return{x,p:p.map(v=>v/100),ask:pickFrom(r,['sigma','sigma','D','E2'])}};
+
+/* ---------- task 4: confidence interval ---------- */
+function T4(P){const{n,g}=P,k=n-1,pp=(1+g)/2,sn=Math.sqrt(n);let cond,given,st,lo,hi;
+ if(P.kind!=='var'){const known=P.kind==='mk';const sig=known?Math.sqrt(P.v):Math.sqrt(P.s2);const q=known?uq(pp):tq(pp,k);const d=sig/sn*q;lo=P.m-d;hi=P.m+d;
+  cond=known?R`Знайти надійний інтервал з надійністю ${g} для математичного сподівання нормального розподілу, якщо вибірка містить ${n} значень, точковою оцінкою математичного сподівання є число ${P.m}, а дисперсія цього розподілу дорівнює ${P.v}.`:R`Знайти надійний інтервал з надійністю ${g} для математичного сподівання нормального розподілу, якщо вибірка містить ${n} значень, точковою оцінкою математичного сподівання є число ${P.m}, а незміщеною оцінкою дисперсії є число ${P.s2}.`;
+  given=known?R`<b>Дано:</b> $n=${n}$, $\bar x=${P.m}$, $\sigma^2=${P.v}$ (відома), $\gamma=${g}$. <b>Знайти:</b> інтервал для $a$.`:R`<b>Дано:</b> $n=${n}$, $\bar x=${P.m}$, $s^2=${P.s2}$ (оцінка, дисперсія невідома), $\gamma=${g}$. <b>Знайти:</b> інтервал для $a$.`;
+  st=[S('Що оцінюємо і що відомо','Питають про математичне сподівання. Дивлюсь на дисперсію: '+(known?'«дисперсія розподілу дорівнює» — вона відома, тому квантиль нормального розподілу $u$.':'дано лише її незміщену оцінку — справжня невідома, тому розподіл Стьюдента з $n-1$ ступенями.'),known?R`$\left(\bar x-\frac{\sigma}{\sqrt n}u_{\frac{1+\gamma}2};\ \bar x+\frac{\sigma}{\sqrt n}u_{\frac{1+\gamma}2}\right)$`:R`$\left(\bar x-\frac{s}{\sqrt n}t_{\frac{1+\gamma}2}(n-1);\ \bar x+\frac{s}{\sqrt n}t_{\frac{1+\gamma}2}(n-1)\right)$`),
+  S('Порядок квантиля','Інтервал двосторонній: по $\\frac{1-\\gamma}{2}$ ймовірності відрізано з кожного боку.',R`$\frac{1+\gamma}{2}=\frac{1+${g}}{2}=${fx(pp)}$.`,A('Порядок',pp,{abs:.0005})),
+  S('Квантиль',known?'Шукаю в таблиці $\\Phi_{0,1}$ число, найближче до порядку, і беру відповідне $u$.':'Таблиця Стьюдента, $k=n-1$. Для $k\\ge100$ він майже збігається з $u$.',known?R`$u_{${fx(pp)}}\approx${fx(q,3)}$.`:R`$t_{${fx(pp)}}(${k})\approx${fx(q,3)}$ ${k>=100?R`(а $u_{${fx(pp)}}=${fx(uq(pp),3)}$)`:''}.`,A(known?'u':'t',q,{rel:.01})),
+  S('Точність (півширина)','Корінь з дисперсії ділю на $\\sqrt n$ і множу на квантиль.',R`$\delta=\frac{${fx(sig)}}{\sqrt{${n}}}\cdot${fx(q,3)}=\frac{${fx(sig)}}{${fx(sn,3)}}\cdot${fx(q,3)}=${fx(d)}$.`,A('δ',d,{rel:.01})),
+  S('Інтервал','Відкладаю $\\delta$ в обидва боки від $\\bar x$.',R`$(${P.m}-${fx(d)};\ ${P.m}+${fx(d)})=(${fx(lo)};\ ${fx(hi)})$.`,A('Ліва межа',lo,{rel:.01,fin:1}),A('Права межа',hi,{rel:.01,fin:1})),
+  S('Перевірка','$\\bar x$ — рівно посередині; ширина розумна відносно $\\sigma$.',R`Центр $\frac{${fx(lo)}+${fx(hi)}}{2}=${P.m}$ ✓.`)]}
+ else{const ph=pp,pl=(1-g)/2,ch=cq(ph,k),cl=cq(pl,k),num=k*P.s2;lo=num/ch;hi=num/cl;
+  cond=R`Знайти надійний інтервал з надійністю ${g} для дисперсії нормального розподілу, якщо вибірка містить ${n} значень, точковою оцінкою математичного сподівання є число ${P.m}, а незміщеною оцінкою дисперсії є число ${P.s2}.`;
+  given=R`<b>Дано:</b> $n=${n}$, $s^2=${P.s2}$, $\gamma=${g}$ ($\bar x=${P.m}$ не знадобиться). <b>Знайти:</b> інтервал для $\sigma^2$.`;
+  st=[S('Що оцінюємо','Питають про дисперсію при невідомому $a$. Опорна величина $\\frac{(n-1)s^2}{\\sigma^2}$ має розподіл $\\chi^2(n-1)$. Середнє тут зайве — це пастка.',R`$\left(\dfrac{(n-1)s^2}{\chi^2_{\frac{1+\gamma}2}(n-1)};\ \dfrac{(n-1)s^2}{\chi^2_{\frac{1-\gamma}2}(n-1)}\right)$`),
+  S('Порядки квантилів','$\\chi^2$ несиметричний, тому потрібні два квантилі. Більший порядок дає більше число, і воно стоїть під лівою межею.',R`$\frac{1+\gamma}{2}=${fx(ph)}$, $\frac{1-\gamma}{2}=${fx(pl)}$.`,A('Більший порядок',ph,{abs:.0005}),A('Менший порядок',pl,{abs:.0005})),
+  S('Квантилі χ²',k>30?'$k='+k+'$ — такого рядка в таблиці немає. Рахую через $u_p$ за формулою Вільсона–Гілферті.':'Беру з таблиці $\\chi^2$ для $k='+k+'$.',R`$\chi^2_{${fx(ph)}}(${k})\approx${fx(ch,2)}$, $\chi^2_{${fx(pl)}}(${k})\approx${fx(cl,2)}$.${k>30?R`<br>$\chi^2_p(k)\approx k\left(1-\frac{2}{9k}+u_p\sqrt{\frac{2}{9k}}\right)^3$, де $u_{${fx(ph)}}=${fx(uq(ph),3)}$, $u_{${fx(pl)}}=${fx(uq(pl),3)}$.`:''}`,A('χ² великий',ch,{rel:.01}),A('χ² малий',cl,{rel:.01})),
+  S('Чисельник','Один і той самий для обох меж.',R`$(n-1)s^2=${k}\cdot${P.s2}=${fx(num)}$.`,A('(n−1)s²',num)),
+  S('Інтервал','Ділю чисельник на великий квантиль (ліва межа) і на малий (права).',R`$\left(\frac{${fx(num)}}{${fx(ch,2)}};\ \frac{${fx(num)}}{${fx(cl,2)}}\right)\approx(${fx(lo)};\ ${fx(hi)})$.`,A('Ліва межа',lo,{rel:.01,fin:1}),A('Права межа',hi,{rel:.01,fin:1})),
+  S('Перевірка','$s^2$ має лежати всередині, але не посередині: інтервал для дисперсії несиметричний.',R`$${fx(lo)}<${P.s2}<${fx(hi)}$ ✓.`)]}
+ return{cond,given,stages:st,short:R`$(${fx(lo)};\ ${fx(hi)})$`}}
+const G4=r=>{const n=pickFrom(r,[100,121,144,169,196,225,256,289,324]),g=pickFrom(r,[.9,.93,.95,.96,.97,.98,.99]),kind=pickFrom(r,['mk','mu','var','var']),m=Math.round((r()*10-5)*10)/10;
+ if(kind==='mk')return{kind,n,g,m,v:pickFrom(r,[1.44,2.25,4,6.25,9,0.81])};return{kind,n,g,m,s2:pickFrom(r,[1.69,2.89,4.41,9,3.24,6.25,12.25])}};
+
+/* ---------- task 5: hypothesis ---------- */
+function T5(P){const a=P.a;let cond,given,st,short;
+ if(P.kind==='unif'){const o=P.obs,n=o.reduce((s,v)=>s+v,0),e=n/4,terms=o.map(v=>(v-e)**2/e),X=terms.reduce((s,v)=>s+v,0),cr=cq(1-a,3),yes=X<cr;
+  cond=R`Кількість ${P.what} на деякій території розподілилась за кварталами року так: <div class="scroll"><table class="pick" style="width:auto"><tr><td>Квартал</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td>Кількість</td>${o.map(v=>`<td>${v}</td>`).join('')}</tr></table></div>Чи можна стверджувати, що такі події трапляються однаково часто протягом року? Вважати, що події, ймовірність яких менша за ${a}, практично неможливі.`;
+  given=R`<b>Дано:</b> $n_i=${o.join(',\\ ')}$, $k=4$, $\alpha=${a}$. <b>Знайти:</b> чи узгоджується з даними рівномірність.`;
+  st=[S('Гіпотези і рівень значущості','«Однаково часто» — це припущення про розподіл, тож перевіряю критерієм $\\chi^2$ Пірсона. «Практично неможливі події з ймовірністю менше за '+a+'» дають рівень значущості.',R`$H_0$: $p_1=p_2=p_3=p_4=\frac14$; $\alpha=${a}$.`),
+  S('Очікувані частоти','Скільки було б у кварталі, якби $H_0$ була правдою: $np_i$. Перевіряю умову $np_i\\ge10$.',R`$n=${o.join('+')}=${n}$; $np_i=${n}\cdot\frac14=${fx(e,2)}$.`,A('npᵢ',e)),
+  S('Статистика критерію','Для кожного кварталу рахую $\\frac{(n_i-np_i)^2}{np_i}$ і додаю.',R`$\chi^2=${o.map(v=>`\\frac{(${v}-${fx(e,2)})^2}{${fx(e,2)}}`).join('+')}=${terms.map(v=>fx(v,3)).join('+')}=${fx(X,3)}$.`,A('χ²',X,{rel:.01,fin:1})),
+  S('Критична точка','Ступені свободи $k-l-1$: груп 4, оцінених параметрів 0. Критична область — справа, квантиль порядку $1-\\alpha$.',R`$\chi^2_{1-\alpha}(k-l-1)=\chi^2_{${fx(1-a,2)}}(3)\approx${fx(cr,3)}$; $D=[${fx(cr,3)};+\infty)$.`,A('Критичне',cr,{rel:.01})),
+  S('Висновок','Порівнюю і відповідаю на питання задачі словами, а не лише «$H_0$ приймається».',yes?R`$${fx(X,3)}<${fx(cr,3)}$ → $H_0$ узгоджується з даними. <b>Так</b>, можна вважати, що події трапляються однаково часто.`:R`$${fx(X,3)}\ge${fx(cr,3)}$ → $H_0$ суперечить даним. <b>Ні</b>, стверджувати рівномірність не можна.`,A('Однаково часто?',yes?'yes':'no',{yn:1,fin:1}))];
+  short=R`$\chi^2=${fx(X,3)}$ ${yes?'<':'≥'} $${fx(cr,3)}$ → ${yes?'так':'ні'}`}
+ else{const n=P.n,k=n-1,xb=P.Sx/n,s2=(P.Sx2-n*xb*xb)/k,s=Math.sqrt(s2);
+  const mean=S('Вибіркове середнє','Із суми: ділю на $n$.',R`$\bar x=\frac{\sum x_i}{n}=\frac{${P.Sx}}{${n}}=${fx(xb)}$.`,A('x̄',xb));
+  const vr=S('Незміщена дисперсія','Формула з дошки через суму квадратів. Ділю на $n-1$.',R`$s^2=\frac{\sum x_i^2-n\bar x^2}{n-1}=\frac{${P.Sx2}-${n}\cdot${fx(xb)}^2}{${k}}=\frac{${fx(P.Sx2-n*xb*xb,3)}}{${k}}=${fx(s2)}$.`,A('s²',s2));
+  if(P.kind==='dm'){const t=Math.abs(xb-P.a0)/s*Math.sqrt(n),cr=tq(1-a/2,k),yes=t<cr;
+   cond=R`Вимірюється деяка еталонна величина. Похибки вимірювання нормально розподілені. Рівність нулю математичного сподівання похибок свідчить про відсутність систематичної похибки, тобто вимірювальний прилад якісний. В результаті ${n} вимірювань еталонної величини рівної ${P.a0} одержані значення $x_i$, для яких $\sum x_i=${P.Sx}$, $\sum x_i^2=${P.Sx2}$. Чи можна стверджувати на основі цих спостережень, що даний прилад якісний? Вважати, що події, ймовірність яких менша за ${a}, практично неможливі.`;
+   given=R`<b>Дано:</b> $n=${n}$, $a_0=${P.a0}$, $\sum x_i=${P.Sx}$, $\sum x_i^2=${P.Sx2}$, $\alpha=${a}$. <b>Знайти:</b> чи немає систематичної похибки.`;
+   st=[S('Гіпотези','Похибка — це $x_i-'+P.a0+'$. Її сподівання нульове ⇔ $Mx='+P.a0+'$. Гіпотеза про середнє, дисперсія невідома → критерій Стьюдента.',R`$H_0:a=${P.a0}$, $H_1:a\ne${P.a0}$, $\alpha=${a}$; $t=\frac{|\bar x-a_0|}{s}\sqrt n$.`),mean,vr,
+   S('Статистика t','Підставляю, $s=\\sqrt{s^2}$.',R`$s=${fx(s)}$; $t=\frac{|${fx(xb)}-${P.a0}|}{${fx(s)}}\sqrt{${n}}=\frac{${fx(Math.abs(xb-P.a0))}}{${fx(s)}}\cdot${fx(Math.sqrt(n),3)}=${fx(t,3)}$.`,A('t',t,{rel:.02,fin:1})),
+   S('Критична точка','Альтернатива двостороння, тож квантиль порядку $1-\\frac\\alpha2$, ступенів $n-1$.',R`$t_{1-\frac\alpha2}(n-1)=t_{${fx(1-a/2,3)}}(${k})\approx${fx(cr,3)}$; $D=[${fx(cr,3)};+\infty)$.`,A('Критичне',cr,{rel:.01})),
+   S('Висновок','Чи потрапили в критичну область? Відповідаю про прилад.',yes?R`$${fx(t,3)}<${fx(cr,3)}$ → $H_0$ узгоджується з даними, систематичної похибки не виявлено. <b>Так</b>, прилад можна вважати якісним.`:R`$${fx(t,3)}\ge${fx(cr,3)}$ → $H_0$ відхиляємо, є систематична похибка. <b>Ні</b>.`,A('Прилад якісний?',yes?'yes':'no',{yn:1,fin:1}))];
+   short=R`$t=${fx(t,3)}$ ${yes?'<':'≥'} $${fx(cr,3)}$ → ${yes?'так':'ні'}`}
+  else{const X=k*s2/P.s0,cl=cq(a/2,k),ch=cq(1-a/2,k),yes=X<cl,ilo=k*s2/ch,ihi=k*s2/cl;
+   cond=R`Вимірюється деяка еталонна величина. Припустимо, що похибки вимірювання нормально розподілені. Рівність числу меншому від ${P.s0} дисперсії похибок свідчить про добру якість вимірювального приладу. В результаті ${n} вимірювань еталонної величини одержані значення $x_i$, для яких $\sum x_i=${P.Sx}$, $\sum x_i^2=${P.Sx2}$. Чи можна стверджувати на основі цих спостережень, що даний прилад якісний? Вважати, що події, ймовірність яких менша за ${a}, практично неможливі.`;
+   given=R`<b>Дано:</b> $n=${n}$, $\sigma_0^2=${P.s0}$, $\sum x_i=${P.Sx}$, $\sum x_i^2=${P.Sx2}$, $\alpha=${a}$. <b>Знайти:</b> чи $\sigma^2<${P.s0}$.`;
+   st=[S('Гіпотези','Мова про розкид похибок, тобто про дисперсію. Критерій $\\chi^2$ для дисперсії, як на дошці. Прилад якісний, якщо дані показують $\\sigma^2<'+P.s0+'$.',R`$H_0:\sigma^2=${P.s0}$, $H_1:\sigma^2\ne${P.s0}$, $\alpha=${a}$; $\chi^2=\frac{(n-1)s^2}{\sigma_0^2}$.`),mean,vr,
+   S('Статистика χ²','Підставляю $s^2$ і $\\sigma_0^2$.',R`$\chi^2=\frac{${k}\cdot${fx(s2)}}{${P.s0}}=${fx(X,2)}$.`,A('χ²',X,{rel:.01,fin:1})),
+   S('Критичні точки','Двостороння область: квантилі порядків $\\frac\\alpha2$ і $1-\\frac\\alpha2$, $k=n-1$.'+(k>30?' Для великого $k$ — формула через $u_p$.':''),R`$D=(0;\chi^2_{${fx(a/2,3)}}(${k}))\cup(\chi^2_{${fx(1-a/2,3)}}(${k});+\infty)=(0;${fx(cl,2)})\cup(${fx(ch,2)};+\infty)$.`,A('Ліва точка',cl,{rel:.01}),A('Права точка',ch,{rel:.01})),
+   S('Висновок','Якісний лише тоді, коли потрапили в ліву частину. Середина означає «не доведено».',yes?R`$${fx(X,2)}<${fx(cl,2)}$ — ліва критична частина: $\sigma^2$ значуще менша за ${P.s0}. <b>Так</b>, прилад якісний.`:X>ch?R`$${fx(X,2)}>${fx(ch,2)}$ — дисперсія значуще більша за ${P.s0}. <b>Ні</b>.`:R`$${fx(X,2)}$ поза критичною областю: стверджувати, що $\sigma^2<${P.s0}$, не можна. <b>Ні</b>.`,A('Прилад якісний?',yes?'yes':'no',{yn:1,fin:1})),
+   S('Перевірка інтервалом','Той самий висновок через надійний інтервал з $\\gamma=1-\\alpha$: чи весь він нижче $\\sigma_0^2$?',R`$\sigma^2\in\left(\frac{${fx(k*s2,2)}}{${fx(ch,2)}};\frac{${fx(k*s2,2)}}{${fx(cl,2)}}\right)=(${fx(ilo,3)};\ ${fx(ihi,3)})$ — ${ihi<P.s0?R`весь нижче ${P.s0} ✓`:R`містить значення $\ge${P.s0}$`}.`)];
+   short=R`$\chi^2=${fx(X,2)}$, $D=(0;${fx(cl,2)})\cup(${fx(ch,2)};\infty)$ → ${yes?'так':'ні'}`}}
+ return{cond,given,stages:st,short}}
+const WH=['ураганів','повеней','землетрусів','лісових пожеж','снігових бур'];
+const G5=r=>{const a=pickFrom(r,[.01,.02,.05,.06,.08,.1]),kind=pickFrom(r,['unif','unif','dm','dv']);
+ if(kind==='unif'){const base=rint(r,25,45),sk=r()<.5?4:14;return{kind,a,what:pickFrom(r,WH),obs:[0,1,2,3].map(()=>base+rint(r,-sk,sk))}}
+ const n=pickFrom(r,[100,121,144,196,256,324]);
+ if(kind==='dm'){const a0=pickFrom(r,[1,2,5,10]),s=r2(r,.8,2.5),xb=+(a0+(r()-.5)*s*.6).toFixed(4);const Sx=+(n*xb).toFixed(1),xm=Sx/n;return{kind,a,n,a0,Sx,Sx2:+((n-1)*s*s+n*xm*xm).toFixed(2)}}
+ const s0=pickFrom(r,[4,9,16]),s2=s0*r2(r,.72,1.05),xb=+((r()-.5)*10).toFixed(3);const Sx=+(n*xb).toFixed(0),xm=Sx/n;return{kind,a,n,s0,Sx,Sx2:+((n-1)*s2+n*xm*xm).toFixed(2)}};
+const MK=[T1,T2,T3,T4,T5],GEN=[G1,G2,G3,G4,G5];
+/* ---------- trainer ---------- */
+const REG={};
+let seed=store.get('stat16-seed',null)??(Date.now()%100000);
+let mode=store.get('stat16-mode','step');
+function renderTrainer(){const r=rng(seed);const box=$('#trTasks');const T=GEN.map((g,i)=>MK[i](g(r)));
+ box.innerHTML=T.map((t,i)=>{const k='t'+i;REG[k]=t;return `<article class="task" data-task="${k}"><div class="n">Задача ${i+1}</div><div>${t.cond}</div>${mode==='step'?stepHTML(t,k):quickHTML(t,k)}</article>`}).join('');
+ tex(box);$('#score').textContent=`Варіант №${seed}`;
+ $('#mStep').setAttribute('aria-pressed',mode==='step');$('#mQuick').setAttribute('aria-pressed',mode!=='step')}
+bindTasks($('#trTasks'),REG);
+$('#newVar').addEventListener('click',()=>{seed=Math.floor(Math.random()*99999)+1;store.set('stat16-seed',seed);renderTrainer();$('#trainer').scrollIntoView({block:'start'})});
+$('#mStep').addEventListener('click',()=>{mode='step';store.set('stat16-mode',mode);renderTrainer()});
+$('#mQuick').addEventListener('click',()=>{mode='quick';store.set('stat16-mode',mode);renderTrainer()});
+
+/* ---------- recognition drill ---------- */
+const DOPT={4:[['mk','Інтервал для a, σ² відома: квантиль u'],['mu','Інтервал для a, σ² невідома: t(n−1)'],['var','Інтервал для σ²: два квантилі χ²(n−1)']],5:[['unif','χ² Пірсона для рівномірності, k−l−1 = 3'],['dm','t-критерій для середнього (еталон)'],['dv','χ² для дисперсії: (n−1)s²/σ₀²']]};
+const DWHY={mk:'Сказано «дисперсія цього розподілу дорівнює» — вона відома, тож нормальний квантиль u.',mu:'Дано «незміщену оцінку дисперсії» — справжня дисперсія невідома, тож Стьюдент з n−1 ступенями.',var:'Питають інтервал саме для дисперсії. Середнє в умові зайве.',unif:'Частоти по групах і питання «однаково часто» — це гіпотеза про розподіл, критерій Пірсона.',dm:'Еталон відомої величини і «рівність нулю сподівання похибок» — гіпотеза про середнє, σ невідома → t.',dv:'«Дисперсія похибок менша від…» — гіпотеза про дисперсію, χ² з n−1 ступенями.'};
+let dRight=0,dAll=0,dCur=null;
+function nextDrill(){const r=rng(Math.floor(Math.random()*1e9));const which=r()<.5?4:5;let P;do{P=(which===4?G4:G5)(r)}while(false);const t=(which===4?T4:T5)(P);dCur=P.kind;
+ $('#dCond').innerHTML=`<div class="n" style="font-family:Rubik;font-weight:700;color:var(--red);margin-bottom:6px">Задача ${which}</div>${t.cond}`;tex($('#dCond'));
+ const opts=[...DOPT[which]].sort(()=>Math.random()-.5);$('#dOpts').innerHTML=opts.map(([v,l])=>`<button class="btn ghost" data-v="${v}">${l}</button>`).join('');$('#dWhy').textContent='';$('#dWhy').className='sv'}
+$('#dOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||$('#dOpts').dataset.done==='1')return;$('#dOpts').dataset.done='1';dAll++;const ok=b.dataset.v===dCur;if(ok)dRight++;
+ $('#dOpts').querySelectorAll('button').forEach(x=>{if(x.dataset.v===dCur)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+ $('#dWhy').className='sv '+(ok?'ok':'bad');$('#dWhy').textContent=(ok?'Так. ':'Ні. ')+DWHY[dCur];$('#dScore').textContent=`${dRight}/${dAll}`});
+$('#dNext').addEventListener('click',()=>{$('#dOpts').dataset.done='0';nextDrill()});
+
+/* ---------- my variants ---------- */
+const VAR={
+ '12':[{sc:'radar',p:.23,p1:.45,p2:.13,w:2},{kind:'par',a:9,lo:-1,b:7},{x:[-4,-2,-1,3],p:[.2,.4,.2,.2],ask:'sigma'},{kind:'var',n:324,m:-1.3,s2:2.89,g:.95},{kind:'unif',obs:[49,37,37,30],a:.06,what:'ураганів'}],
+ '18':[{sc:'radar',p:.16,p1:.68,p2:.1,w:2},{kind:'par',a:8,lo:-1,b:6},{x:[-5,0,1,3],p:[.17,.28,.22,.33],ask:'sigma'},{kind:'var',n:324,m:2.3,s2:9,g:.96},{kind:'unif',obs:[44,27,41,25],a:.08,what:'повеней'}],
+ '8':[{sc:'pipe',p:.13,p1:.62,p2:.09,w:2},{kind:'par',a:12,lo:-1,b:9},{x:[-3,-1,1,3],p:[.13,.2,.47,.2],ask:'E2'},{kind:'mu',n:121,m:-4.2,s2:4.41,g:.93},{kind:'dv',n:324,Sx:-1518,Sx2:9499.26,s0:9,a:.06}],
+ '7':[{sc:'sis',p:.82,p1:.55,p2:.14,w:1},{kind:'lap',li:0,loi:0,b:8},{x:[-3,-1,1,4],p:[.27,.18,.23,.32],ask:'D'},{kind:'mk',n:256,m:.7,v:2.25,g:.97},{kind:'dm',n:121,Sx:125.7,Sx2:324.27,a0:1,a:.1}]};
+let curVar='12';
+function showVar(v){curVar=v;document.querySelectorAll('#vtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+ $('#vbody').innerHTML=VAR[v].map((P,i)=>{const t=MK[i](P),k=`v${v}_${i}`;REG[k]=t;return `<div class="vtask" data-task="${k}"><div><div class="n">Задача ${i+1}</div>${t.cond}<div class="vh"><button class="btn vstep" data-i="${i}">Розв'язати покроково самому</button></div></div><div class="vsol">${writeHTML(t)}</div></div>`}).join('');tex($('#vbody'))}
+$('#vtabs').innerHTML=Object.keys(VAR).map(k=>`<button class="btn" role="tab" data-v="${k}">Варіант №${k}</button>`).join('');
+$('#vtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showVar(b.dataset.v)});
+bindTasks($('#vbody'),REG);
+$('#vbody').addEventListener('click',e=>{const b=e.target.closest('.vstep');if(!b)return;const box=b.closest('.vtask'),k=box.dataset.task,sol=box.querySelector('.vsol');const on=b.dataset.on!=='1';b.dataset.on=on?'1':'0';b.textContent=on?'Показати готовий запис':'Розв\'язати покроково самому';sol.innerHTML=on?stepHTML(REG[k],k):writeHTML(REG[k]);tex(sol)});
+
+/* ---------- plan ---------- */
+const PLAN=[[10,'Чт','Прочитай «Як думати» і «Розуміння». Задача 3 покроково: варіанти 12, 18, 8, 7, потім 3 нових у тренажері. Колоквіум, пункти 1–14.'],[11,'Пт','Задачі 1 і 2: свої варіанти покроково, далі по 3 нових «одразу відповідь» на аркуші. Колоквіум 15–24.'],[12,'Сб','Задача 4 і вправа «Розпізнай тип» (20 умов). Навчись брати квантилі з таблиці. Колоквіум у режимі карток.'],[13,'Нд','Задача 5: три підтипи покроково. Перерозв\'яжи з дошки приклади зі зростом і пасажирами (є на сторінці «Весь курс»). Колоквіум повністю.'],[14,'Пн','Пробна контрольна: 2 варіанти, 60 хвилин, «одразу відповідь», оформлення за зразком. Розбери помилки по етапах.'],[15,'Вт','Ще 1–2 варіанти. Колоквіум перемішаний, поки не буде 30 з 30. Рано спати.'],[16,'Ср','Іспит. Калькулятор, 5 хвилин на пастки з розділу «Як думати».']];
+const done=store.get('stat16-plan',{});const now=new Date();const td=(now.getFullYear()===2026&&now.getMonth()===11)?now.getDate():0;
+$('#planList').innerHTML=PLAN.map(([d,w,t])=>`<li class="${d===td?'today ':''}${done[d]?'done':''}" data-d="${d}"><div class="d">${d} груд.<small>${w}${d===td?' · сьогодні':''}</small></div><div class="what">${t}</div>${d<16?`<input type="checkbox" aria-label="Зроблено ${d} грудня" ${done[d]?'checked':''}>`:'<span></span>'}</li>`).join('');
+$('#planList').addEventListener('change',e=>{const li=e.target.closest('li');const d=li.dataset.d;done[d]=e.target.checked;li.classList.toggle('done',e.target.checked);store.set('stat16-plan',done)});
+{const ex=new Date(2026,11,16),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());const n=Math.round((ex-t0)/864e5);$('#days').textContent=n>0?n:(n===0?'0':'✓');$('#daysLbl').textContent=n>1?'днів до іспиту':n===1?'день до іспиту':n===0?'іспит сьогодні':'іспит позаду'}
+
+/* ---------- colloquium ---------- */
+const known=store.get('stat16-known',{});const kg=$('#kgrid');
+kg.querySelectorAll('.q').forEach(q=>{const id=q.dataset.id;q.insertAdjacentHTML('beforeend',`<label class="kn"><input type="checkbox" ${known[id]?'checked':''}> знаю напам'ять</label>`)});
+const kc=()=>{const n=kg.querySelectorAll('.q').length,k=Object.values(known).filter(Boolean).length;$('#kCount').textContent=`Вивчено: ${k} з ${n}`};kc();
+kg.addEventListener('change',e=>{const q=e.target.closest('.q');known[q.dataset.id]=e.target.checked;store.set('stat16-known',known);kc()});
+kg.addEventListener('click',e=>{const a=e.target.closest('.qa');if(a&&kg.classList.contains('cards'))a.closest('.q').classList.toggle('show')});
+$('#cardMode').addEventListener('click',e=>{const on=kg.classList.toggle('cards');kg.querySelectorAll('.q').forEach(q=>q.classList.remove('show'));e.target.textContent=on?'Показати всі відповіді':'Режим карток: сховати відповіді'});
+$('#kShuffle').addEventListener('click',()=>{const qs=[...kg.querySelectorAll('.q')];kg.querySelectorAll('.ksub').forEach(s=>s.style.display='none');for(let i=qs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qs[i],qs[j]]=[qs[j],qs[i]]}qs.forEach(q=>kg.appendChild(q))});
+
+/* ---------- CI simulation ---------- */
+const sv=$('#simSvg');let sims=[];
+function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function runSim(){const g=+$('#simG').value,u=uq((1+g)/2),d=2/5*u;sims=Array.from({length:40},()=>{let s=0;for(let i=0;i<25;i++)s+=10+2*gauss();const m=s/25;return[m-d,m+d]});drawSim();const hit=sims.filter(([l,h])=>l<10&&h>10).length;$('#simTxt').textContent=`Накрили справжнє a = 10: ${hit} з 40 (${Math.round(hit/40*100)}%). Очікується близько ${Math.round(g*100)}%.`}
+function drawSim(){const W=sv.clientWidth,H=sv.clientHeight;if(!W||!sims.length)return;const L=24,Rr=16,T=28,B=24,x=v=>L+(v-8)/4*(W-L-Rr),rowH=(H-T-B)/40;
+ let o=`<line x1="${x(10)}" y1="${T-6}" x2="${x(10)}" y2="${H-B+4}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${x(10)+6}" y="${T-12}">a = 10</text>`;
+ [8,9,11,12].forEach(v=>o+=`<text x="${x(v)}" y="${H-6}" text-anchor="middle" style="fill:var(--mute)">${v}</text>`);
+ sims.forEach(([l,h],i)=>{const y=T+i*rowH+rowH/2,hit=l<10&&h>10;o+=`<line x1="${x(Math.max(l,8))}" y1="${y}" x2="${x(Math.min(h,12))}" y2="${y}" stroke="${hit?'var(--pen)':'var(--red)'}" stroke-width="${Math.max(2,Math.min(4,rowH*.45))}" stroke-linecap="round"/><circle cx="${x((l+h)/2)}" cy="${y}" r="2.2" fill="${hit?'var(--pen)':'var(--red)'}"/>`});
+ sv.innerHTML=o}
+const simRO=new ResizeObserver(drawSim);simRO.observe(sv);
+$('#simBtn').addEventListener('click',runSim);$('#simG').addEventListener('change',runSim);
+
+/* ---------- quantiles ---------- */
+function calcQ(){const d=$('#qd').value,p=parseN($('#qp').value),k=Math.round(parseN($('#qk').value));$('#qk').disabled=d==='u';
+ if(!(p>0&&p<1)){$('#qres').textContent='—';$('#qnote').textContent='Порядок має бути між 0 і 1.';return}
+ if(d!=='u'&&!(k>=1)){$('#qres').textContent='—';$('#qnote').textContent='Вкажи кількість ступенів свободи.';return}
+ if(d==='u'){$('#qres').textContent=fx(uq(p),4);$('#qnote').textContent=`u_p: Φ(u) = ${p}`}
+ else if(d==='t'){$('#qres').textContent=fx(tq(p,k),4);$('#qnote').textContent=`Для порівняння нормальний квантиль u = ${fx(uq(p),4)}`}
+ else{$('#qres').textContent=fx(cq(p,k),3);$('#qnote').textContent=`Наближення Вільсона–Гілферті: ${fx(wh(p,k),3)}; Фішера: ${fx(.5*(uq(p)+Math.sqrt(2*k-1))**2,3)}`}}
+['qd','qp','qk'].forEach(id=>$('#'+id).addEventListener('input',calcQ));
+$('#qtab').innerHTML=[.9,.93,.95,.96,.97,.98,.99].map(g=>{const p=(1+g)/2;return`<tr><td>${g}</td><td>${fx(p,3)}</td><td>${fx(uq(p),3)}</td><td>${fx(tq(p,120),3)}</td><td>${fx(cq(g,3),3)}</td></tr>`}).join('');
+
+/* ---------- boot ---------- */
+function boot(){tex(document.body);renderTrainer();showVar('12');calcQ();runSim();nextDrill()}
+if(window.renderMathInElement)boot();else window.addEventListener('load',boot);
+}
+</script>
+</body>
+</html>
